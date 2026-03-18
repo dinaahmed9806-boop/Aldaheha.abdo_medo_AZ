@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDO & MEDO - الختمة الأزهرية الأسطورية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-dark: #020000;
+    --card-glass: rgba(25, 0, 0, 0.45); 
+    --scarlet: #ff2d00; 
+    --red-glow: #ff0000;
+}
+
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-dark);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* 1. الأشكال المتوهجة فوق الكلام */
+#shapes-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-particle {
+    position: absolute;
+    fill: none;
+    stroke: var(--scarlet);
+    stroke-width: 1.2;
+    opacity: 0.35;
+    filter: drop-shadow(0 0 15px var(--red-glow));
+    animation: floating linear infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+    50% { transform: translateY(-80px) rotate(180deg); opacity: 0.4; }
+    100% { transform: translateY(0) rotate(360deg); opacity: 0.2; }
+}
+
+/* 2. الهيدر مع الشعاع "البطيء الفخم" */
+header {
+    text-align: center;
+    padding: 130px 20px;
+    background: radial-gradient(circle at center, #3a0000 0%, #000 100%);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--scarlet);
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 60%; /* عرض الشعاع أعرض للفخامة */
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255, 45, 0, 0.1) 40%,
+        rgba(255, 255, 255, 0.7) 50%, /* لمعة بيضاء مركزية */
+        rgba(255, 45, 0, 0.1) 60%,
+        transparent 80%
+    );
+    transform: skewX(-20deg);
+    /* تم إبطاء الأنيميشن لـ 8 ثوانٍ لحركة ملكية هادئة */
+    animation: slow-light-sweep 8s infinite ease-in-out;
+}
+
+@keyframes slow-light-sweep {
+    0% { left: -150%; }
+    40% { left: 150%; } /* بيمر في أول 4 ثواني */
+    100% { left: 150%; } /* بيفضل مختفي 4 ثواني تانية كراحة بصرية */
+}
+
+header h1 {
+    color: var(--scarlet);
+    font-size: clamp(3.5rem, 15vw, 8.5rem);
+    margin: 0;
+    font-weight: 900;
+    text-shadow: 0 0 30px var(--red-glow), 0 0 70px var(--scarlet);
+    position: relative;
+    z-index: 10;
+}
+
+.channel-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 20px var(--red-glow);
+    display: block;
+    margin-top: 10px;
+}
+
+.azhar-badge {
+    display: inline-block;
+    margin-top: 25px;
+    background: rgba(255, 45, 0, 0.2);
+    padding: 12px 50px;
+    border-radius: 50px;
+    border: 2px solid var(--scarlet);
+    font-size: 1.5rem;
+    font-weight: 900;
+    box-shadow: 0 0 25px var(--red-glow);
+}
+
+/* 3. شريط التقدم */
+.progress-container {
+    position: sticky;
+    top: 0;
+    z-index: 5000;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px 0;
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid var(--scarlet);
+}
+
+.progress-bar-bg {
+    width: 85%;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 0 auto;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 45, 0, 0.5);
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ffffff, #ff0000);
+    background-size: 200% 100%;
+    animation: fill-shine 3s infinite linear;
+    box-shadow: 0 0 30px var(--red-glow);
+    transition: width 0.8s ease-in-out;
+}
+
+@keyframes fill-shine {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.progress-text {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--scarlet);
+    text-shadow: 0 0 10px var(--red-glow);
+}
+
+/* 4. كروت الأيام الزجاجية الشفافة */
+.container { max-width: 900px; margin: 50px auto; padding: 0 20px; }
+
+.day-card { 
+    background: var(--card-glass); 
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 45, 0, 0.25); 
+    border-radius: 25px; 
+    margin-bottom: 30px; 
+    transition: 0.4s ease;
+}
+
+.day-card.active { 
+    border-color: var(--scarlet); 
+    background: rgba(60, 0, 0, 0.5);
+    box-shadow: 0 0 40px rgba(255, 45, 0, 0.4);
+}
+
+.day-header { padding: 30px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+
+.day-num { 
+    background: var(--scarlet); 
+    color: #fff; 
+    width: 65px; height: 65px; 
+    border-radius: 18px; 
+    display: flex; align-items: center; justify-content: center; 
+    font-weight: 900; font-size: 1.7rem; 
+    box-shadow: 0 0 20px var(--red-glow);
+}
+
+.subject-item { 
+    padding: 25px 40px; 
+    border-top: 1px solid rgba(255, 45, 0, 0.15); 
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.subject-title { 
+    font-weight: 900; 
+    font-size: 1.4rem; 
+    color: var(--scarlet); 
+    text-shadow: 0 0 15px rgba(255, 45, 0, 0.4);
+}
+
+.done-btn { 
+    background: transparent; 
+    border: 2px solid var(--scarlet); 
+    color: #fff; 
+    padding: 12px 30px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    font-family: 'Cairo'; 
+    font-weight: 900;
+    transition: 0.3s ease;
+}
+
+.done-btn.completed { 
+    background: var(--scarlet); 
+    box-shadow: 0 0 25px var(--red-glow); 
+    border-color: #fff;
+}
+
+/* شاشة التهنئة */
+#congrats {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.congrats-box {
+    text-align: center;
+    border: 5px solid var(--scarlet);
+    padding: 80px;
+    border-radius: 50px;
+    background: radial-gradient(circle, #300 0%, #000 100%);
+    box-shadow: 0 0 150px var(--scarlet);
+}
+</style>
+</head>
+<body>
+
+<div id="shapes-overlay"></div>
+
+<div id="congrats">
+    <div class="congrats-box">
+        <h2 style="font-size: 5rem; color: var(--scarlet); text-shadow: 0 0 50px #f00;">🏆 ملوك الأزهر 🏆</h2>
+        <p style="font-size: 2rem;">ABDO & MEDO - تم ختم المهمة بنجاح!</p>
+        <button onclick="location.reload()" style="padding: 20px 60px; background: var(--scarlet); border: none; color: #fff; font-weight: 900; cursor: pointer; border-radius: 20px; font-size: 1.5rem;">إعادة الملحمة</button>
+    </div>
+</div>
+
+<header>
+    <h1>ABDO & MEDO</h1>
+    <span class="channel-title">الدحيحة الأزهريين 🔥</span>
+    <div class="azhar-badge">خطة الـ 25 يوماً - ترم ثاني 2026</div>
+</header>
+
+<div class="progress-container">
+    <div class="progress-bar-bg"><div class="progress-fill" id="p-fill"></div></div>
+    <div class="progress-text">معدل الانفجار المعرفي: <span id="p-text">0</span>%</div>
+</div>
+
+<div class="container" id="grid"></div>
+
+<script>
+// توليد الأشكال السداسية (أكثر فخامة)
+const overlay = document.getElementById('shapes-overlay');
+for (let i = 0; i < 40; i++) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", Math.random() * 50 + 20);
+    svg.setAttribute("height", "50");
+    svg.classList.add("floating-particle");
+    svg.innerHTML = '<path d="M12 2l10 5v10l-10 5-10-5V7l10-5z"/>';
+    svg.style.left = Math.random() * 100 + 'vw';
+    svg.style.top = Math.random() * 100 + 'vh';
+    svg.style.animationDuration = (Math.random() * 12 + 10) + 's';
+    overlay.appendChild(svg);
+}
+
+// جدول الـ 25 يوم
+const schedule = [
+    { d: 1, s: [ {t: "رياضيات (علمي)", d: "هندسة: الكميات القياسية والمتجهة + المتجهات"}, {t: "أدبي", d: "أدب: النثر في صدر الإسلام | حديث 10 | توحيد: الصفات النفسية"} ] },
+    { d: 2, s: [ {t: "علوم متكاملة", d: "الغلاف الحيوي واستقراره + العمليات الحيوية"}, {t: "أدبي", d: "أدب: العصر الأموي | حديث 11-12 | فقه: أركان الصلاة"} ] },
+    { d: 3, s: [ {t: "رياضيات (علمي)", d: "هندسة: العمليات على المتجهات + تقسيم قطعة مستقيمة"}, {t: "أدبي", d: "أدب: الشعر الأموي | حديث 13-14 | بلاغة: المسند إليه"} ] },
+    { d: 4, s: [ {t: "علوم متكاملة", d: "الإخراج والاتزان الداخلي (1 & 2)"}, {t: "أدبي", d: "أدب: النثر الأموي | توحيد: القدم والبقاء | حديث 15-16"} ] },
+    { d: 5, s: [ {t: "رياضيات (علمي)", d: "هندسة: معادلة الخط المستقيم (1 & 2)"}, {t: "أدبي", d: "أدب: رسالة عمر بن الخطاب | حديث 17 | فقه: سنن الصلاة"} ] },
+    { d: 6, s: [ {t: "علوم متكاملة", d: "الغلاف الصخري واستقرار الأرض (1 & 2)"}, {t: "أدبي", d: "نصوص: مديح جرير | بلاغة: أغراض المسند إليه | توحيد: القيام بالنفس"} ] },
+    { d: 7, s: [ {t: "رياضيات (علمي)", d: "هندسة: الزاوية بين مستقيمين + طول العمود"}, {t: "أدبي", d: "نصوص: عبيد الله بن قيس | حديث: مراجعة | فقه: هيئات الصلاة"} ] },
+    { d: 8, s: [ {t: "علوم متكاملة", d: "مواد الغلاف الصخري (1 & 2)"}, {t: "أدبي", d: "نصوص: خطبة الحجاج | توحيد: الكلام والسمع | بلاغة: تقديم المسند إليه"} ] },
+    { d: 9, s: [ {t: "رياضيات (علمي)", d: "جبر: المصفوفات (تنظيم + جمع وطرح)"}, {t: "أدبي", d: "نصوص: رسالة الحسن البصري | إنشاء: الفهم وحل الشعر"} ] },
+    { d: 10, s: [ {t: "علوم متكاملة", d: "نانو تكنولوجي واستدامة الموارد"}, {t: "أدبي", d: "مطالعة: بلاء أعظم | فقه: مبطلات الصلاة | توحيد: القدرة والإرادة"} ] },
+    { d: 11, s: [ {t: "رياضيات (علمي)", d: "جبر: ضرب المصفوفات + المحددات"}, {t: "أدبي", d: "أدب: المديح والنصوص الإضافية | إنشاء: تمرين إجادة"} ] },
+    { d: 12, s: [ {t: "علوم متكاملة", d: "الإحساس والاستجابة (1 & 2)"}, {t: "أدبي", d: "بلاغة: صور المسند إليه | فقه: سجود السهو | توحيد: الحياة والكلام"} ] },
+    { d: 13, s: [ {t: "رياضيات (علمي)", d: "جبر: المعكوس الضربي للمصفوفة"}, {t: "أدبي", d: "نصوص: خطبة الحجاج | حديث: مراجعة | إنشاء: حل الشعر"} ] },
+    { d: 14, s: [ {t: "علوم متكاملة", d: "الغلاف الصخري واستدامة الموارد"}, {t: "أدبي", d: "مطالعة: كفاح الشعوب | توحيد: السمع والبصر | فقه: صلاة الجماعة"} ] },
+    { d: 15, s: [ {t: "رياضيات (علمي)", d: "هندسة: مراجعة شاملة"}, {t: "أدبي", d: "نصوص: مديح جرير | بلاغة: الأغراض البلاغية"} ] },
+    { d: 16, s: [ {t: "علوم متكاملة", d: "مراجعة: النانو تكنولوجي واستدامة الطاقة"}, {t: "أدبي", d: "مطالعة: حب الوطن | فقه: صلاة الجمعة | توحيد: الإرادة والعلم"} ] },
+    { d: 17, s: [ {t: "رياضيات (علمي)", d: "جبر: المتباينة الخطية وحل الأنظمة"}, {t: "أدبي", d: "بلاغة: تقديم المسند إليه | أدب: رسالة الحسن البصري"} ] },
+    { d: 18, s: [ {t: "علوم متكاملة", d: "مراجعة: الإحساس ومواد الغلاف الصخري"}, {t: "أدبي", d: "حديث: مراجعة (10-17) | توحيد: الحياة والكلام | فقه: العيدين"} ] },
+    { d: 19, s: [ {t: "رياضيات (علمي)", d: "مثلثات: المتطابقات والمعادلات المثلثية"}, {t: "أدبي", d: "نصوص: عبيد الله بن قيس | بلاغة: صور المسند إليه"} ] },
+    { d: 20, s: [ {t: "علوم متكاملة", d: "مراجعة شاملة: الإخراج والغلاف الصخري"}, {t: "أدبي", d: "مطالعة: مثل المروءة | توحيد: البصر والسمع | فقه: الجنازة"} ] },
+    { d: 21, s: [ {t: "رياضيات (علمي)", d: "مثلثات: حل المثلث + زوايا الارتفاع"}, {t: "أدبي", d: "نصوص: مديح جرير | بلاغة: أغراض المسند إليه"} ] },
+    { d: 22, s: [ {t: "علوم متكاملة", d: "مراجعة وأسئلة: النانو واستدامة الطاقة"}, {t: "أدبي", d: "مطالعة: مسلمو الروهينجا | توحيد: القدرة والعلم | فقه: نصاب الزكاة"} ] },
+    { d: 23, s: [ {t: "رياضيات (علمي)", d: "مثلثات: القطاع والقطعة الدائرية"}, {t: "أدبي", d: "نصوص: رسالة الحسن البصري | إنشاء: تمرين إجادة"} ] },
+    { d: 24, s: [ {t: "علوم متكاملة", d: "المراجعة النهائية للوحدات 3 و 4"}, {t: "أدبي", d: "بلاغة + توحيد + فقه (مراجعة كاملة)"} ] },
+    { d: 25, s: [ {t: "رياضيات + علوم", d: "مراجعة ليلة الامتحان الشاملة"}, {t: "أدبي", d: "حديث + أدب + بلاغة + إنشاء (الخاتمة)"} ] }
+];
+
+let totalT = 0, doneT = 0;
+const grid = document.getElementById('grid');
+
+schedule.forEach(day => {
+    totalT += day.s.length;
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.innerHTML = `
+        <div class="day-header" onclick="toggle(this)">
+            <div style="display:flex; align-items:center; gap:20px;">
+                <div class="day-num">${day.d}</div>
+                <div style="font-weight:900; font-size:1.6rem;">اليوم ${day.d}</div>
+            </div>
+            <span style="font-size:1.6rem; color:var(--scarlet);">▼</span>
+        </div>
+        <div class="content" style="display:none">
+            ${day.s.map(task => `
+                <div class="subject-item">
+                    <div>
+                        <div class="subject-title">${task.t}</div>
+                        <div style="font-size:1.1rem; opacity:0.8; margin-top:5px;">${task.d}</div>
+                    </div>
+                    <button class="done-btn" onclick="check(this)">إنجاز</button>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    grid.appendChild(card);
+});
+
+function toggle(h) {
+    h.parentElement.classList.toggle('active');
+    const c = h.nextElementSibling;
+    c.style.display = c.style.display === 'none' ? 'block' : 'none';
+}
+
+function check(b) {
+    b.classList.toggle('completed');
+    if(b.classList.contains('completed')) {
+        b.innerText = '✓ تم';
+        doneT++;
+    } else {
+        b.innerText = 'إنجاز';
+        doneT--;
+    }
+    const p = Math.round((doneT/totalT)*100);
+    document.getElementById('p-fill').style.width = p + '%';
+    document.getElementById('p-text').innerText = p;
+    if(p === 100) document.getElementById('congrats').style.display = 'flex';
+}
+</script>
+</body>
+</html>
